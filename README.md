@@ -2,7 +2,7 @@
 
 [![Repository audit](https://github.com/Julians30/persimmon-hsi-longitudinal-tracking/actions/workflows/repository-audit.yml/badge.svg)](https://github.com/Julians30/persimmon-hsi-longitudinal-tracking/actions/workflows/repository-audit.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/release-v1.2.0-black.svg)](https://github.com/Julians30/persimmon-hsi-longitudinal-tracking/releases/tag/v1.2)
+[![Release](https://img.shields.io/badge/release-v1.3.0-black.svg)](https://github.com/Julians30/persimmon-hsi-longitudinal-tracking/releases/tag/v1.3.0)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-black.svg)
 
 **Journal:** [Journal of Food Measurement and Characterization (Springer)](https://link.springer.com/journal/11694)  
@@ -16,7 +16,7 @@ Code and reproducibility materials for the article:
 The study reanalyses the public **DeepHS Fruit v2** persimmon (kaki) series with a validation framework for
 longitudinal spectral regression: fruit-disjoint nested cross-validation, target-day/session-exclusion stress tests
 against matched null models, negative and baseline-mismatch controls, and multiplicity-adjusted paired
-fruit-bootstrap inference. Release **v1.2** adds three robustness reanalyses (within-fruit permutation null, learning curve, and spectral-importance / candidate-band analysis; notebooks 11–13). The code corresponding to the article is tagged as release **v1.2**.
+fruit-bootstrap inference. Release **v1.3.0** contains four robustness reanalyses (notebooks 11–14) that reuse exactly the nested selection of notebook 10. The code, results and figures corresponding to the article are tagged as release **v1.3.0**.
 
 ## Data
 
@@ -36,7 +36,7 @@ The raw data are not redistributed here; they are downloaded from the official s
 
 ```text
 persimmon-hsi-longitudinal-tracking/
-├── notebooks/              # 00–13 notebooks (00–10 main pipeline; 11–13 robustness reanalyses)
+├── notebooks/              # 00–14 notebooks (00–10 main pipeline; 11–14 robustness reanalyses)
 ├── data/
 │   ├── raw/                # public raw archives (downloaded, not tracked)
 │   ├── interim/            # fruit-day spectra written by notebook 01 (not tracked)
@@ -85,7 +85,7 @@ Additional scripts for simulated colour-index baselines and Supplementary Tables
 
 ```bash
 python scripts/download_data.py      # Kaki.zip and annotations, verified by SHA-256
-python scripts/run_notebooks.py      # executes notebooks 00–13 in order into exports/executed_notebooks/
+python scripts/run_notebooks.py      # executes notebooks 00–10 (add --stop 14 for 11–14) into exports/executed_notebooks/
 cd manuscript/scripts
 python make_figures.py --results-root ../../results
 python check_ridge_reproduction.py   # independent re-fit of the notebook 10 Ridge model
@@ -115,22 +115,30 @@ Trees, applied to absolute spectra (single-scan screening) and to SNV spectra re
 (Δ-SNV, longitudinal tracking). The primary metric is the fruit-balanced mean absolute error (FB-MAE); MAE, RMSE, R²,
 Spearman ρ, ±1-day accuracy, day-balanced MAE and bias are also reported.
 
-## Robustness reanalyses (notebooks 11–13)
+## Robustness reanalyses (notebooks 11–14)
 
-Three additional analyses, all built on the frozen fruit-disjoint design, assess the robustness and
-interpretability of the storage-day signal. Outputs are written under `results/` and `figures/` in the
-matching `11_…`, `12_…` and `13_…` subfolders.
+All four notebooks share one engine that reproduces the notebook 10 selection exactly: frozen outer 5-fold and
+inner 4-fold fruit-disjoint splits, raw or SNV preprocessing and the Ridge alpha (or PLSR components) chosen by
+pooled inner fruit-balanced MAE (FB-MAE), and StandardScaler fitted inside every partition. They need the
+fruit-day spectra written by notebook 01 and use seeds derived from the project seed 20260818.
 
-- **11 · Within-fruit permutation null** — shuffling the storage-day labels within each fruit (N = 1000)
-  collapses the fruit-disjoint error to 1.87 ± 0.02 days, far above the observed 0.72 days (R² = 0.82),
-  giving a permutation *p* < 0.001. The signal is not an artefact of fruit identity or the marginal day
-  distribution.
-- **12 · Learning curve** — FB-MAE falls from 1.70 days with 8 training fruits to 0.81 with 32, approaching
-  the full-sample value with diminishing gains beyond ~24 fruits: the estimate is near its small-sample
-  plateau rather than driven by a few fruits.
-- **13 · Wavelength importance / candidate band** — standardized Ridge coefficients, PLS-VIP and grouped
-  permutation importance converge on the blue region, identifying a prospectively testable candidate band
-  near 456 nm (secondary red-edge contribution near 738 nm).
+- **11 · Within-fruit permutation null** — storage-day labels are permuted within each fruit (N = 1000) and the
+  complete nested procedure is repeated for every permuted response. Observed FB-MAE 0.718 days (identical to
+  notebook 10) versus a null of 1.85 ± 0.05 days (range 1.66–2.02); *p* = 0.001, the smallest value attainable
+  with 1000 permutations. Because storage day and session coincide, this tests the association between spectra
+  and the day/session index.
+- **12 · Learning curve** — the frozen outer folds are the fixed evaluation set; within each outer fold, nested
+  training subsets of 8–32 fruits are balanced over the frozen inner folds (100 replicates; fruit IDs saved).
+  Mean FB-MAE falls from 1.69 days (8 fruits) to 0.72 days (32 fruits) and was still decreasing between 28 and
+  32 fruits (−0.05 days; fruit-bootstrap 95% CI −0.09 to −0.02). No plateau is claimed.
+- **13 · Spectral importance** — Ridge coefficients and PLSR VIP from models fitted on each training fold, and
+  20-nm block permutation importance on the held-out fruits with the fold models held fixed. The methods do not
+  converge: VIP and coefficient magnitude rank the 408–468 nm region highest, whereas fixed-model permutation
+  ranks 589–607 nm and 790–828 nm highest (Spearman ρ between VIP and Ridge permutation importance ≈ 0). Spectral
+  information is distributed; no single candidate band is proposed.
+- **14 · FB-MAE-aligned null** — adds a constant predictor equal to the fruit-weighted median of the training
+  responses (weights 1/n per fruit), under the same target-day exclusion, next to the original mean/median null.
+  Δ-SNV Ridge under session exclusion: 1.033 days versus 2.155 (mean null) and 2.031 days (weighted-median null).
 
 These notebooks consume the fruit-day spectra written by notebook 01 and the frozen splits in `data/splits/`.
 
