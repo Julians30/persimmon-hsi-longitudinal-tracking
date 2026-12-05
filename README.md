@@ -2,8 +2,8 @@
 
 [![Repository audit](https://github.com/Julians30/persimmon-hsi-longitudinal-tracking/actions/workflows/repository-audit.yml/badge.svg)](https://github.com/Julians30/persimmon-hsi-longitudinal-tracking/actions/workflows/repository-audit.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
-[![Version tag](https://img.shields.io/badge/tag-v1.3.0-black.svg)](https://github.com/Julians30/persimmon-hsi-longitudinal-tracking/tree/v1.3.0)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24875818.svg)](https://doi.org/10.5281/zenodo.24875818)
+[![Version tag](https://img.shields.io/badge/tag-v1.3.1-black.svg)](https://github.com/Julians30/persimmon-hsi-longitudinal-tracking/tree/v1.3.1)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24877228.svg)](https://doi.org/10.5281/zenodo.24877228)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-black.svg)
 
 **Journal:** [Journal of Food Measurement and Characterization (Springer)](https://link.springer.com/journal/11694)  
@@ -17,7 +17,7 @@ Code and reproducibility materials for the article:
 The study reanalyses the public **DeepHS Fruit v2** persimmon (kaki) series with a validation framework for
 longitudinal spectral regression: fruit-disjoint nested cross-validation, target-day/session-exclusion stress tests
 against matched null models, negative and baseline-mismatch controls, and multiplicity-adjusted paired
-fruit-bootstrap inference. Version **v1.3.0** contains four robustness reanalyses (notebooks 11–14) that reuse exactly the nested selection of notebook 10. The computational snapshot corresponding to the article is identified by tag **v1.3.0**, which points to source commit [`8966651`](https://github.com/Julians30/persimmon-hsi-longitudinal-tracking/commit/896665191e14ae9c5f9d15e7e5900168f7b58ceb). Its analysis code and reproducibility materials are archived in [Zenodo (DOI: 10.5281/zenodo.24875818)](https://doi.org/10.5281/zenodo.24875818). Later documentation commits add the DOI without changing that snapshot. The tag is maintained without publishing a GitHub Release.
+fruit-bootstrap inference. The repository contains four robustness reanalyses (notebooks 11–14) that reuse exactly the nested selection of notebook 10. The snapshot corresponding to the article is identified by tag **v1.3.1**, which points to source commit [`e69e49a`](https://github.com/Julians30/persimmon-hsi-longitudinal-tracking/commit/e69e49a942bdbab5c797e299b1e9a3f7b21877e8). Its analysis code and reproducibility materials are archived in [Zenodo (DOI: 10.5281/zenodo.24877228)](https://doi.org/10.5281/zenodo.24877228). Later documentation commits add citation metadata without changing that snapshot. The tag is maintained without publishing a GitHub Release.
 
 ## Data
 
@@ -163,4 +163,4 @@ https://cogsys.cs.uni-tuebingen.de/webprojects/DeepHS-Fruit-2023-Datasets/. See 
 ## License and citation
 
 The code is released under the [MIT License](LICENSE). The DeepHS Fruit data remain subject to the terms of their
-original providers. Please cite the [archived software, version 1.3.0](https://doi.org/10.5281/zenodo.24875818), using `CITATION.cff`, and cite the associated article once published.
+original providers. Please cite the [archived software, version 1.3.1](https://doi.org/10.5281/zenodo.24877228), using `CITATION.cff`, and cite the associated article once published.

@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.3.1 (2026-12-05)
+
+- Documentation release archived in Zenodo (DOI 10.5281/zenodo.24877228). Analysis code, notebooks, splits,
+  predictions, tables and figures are identical to v1.3.0.
+
 ## v1.3.0 (2026-12-05)
 
 Robustness reanalyses accompanying the article. The main pipeline (notebooks 00–10), frozen splits and reference
