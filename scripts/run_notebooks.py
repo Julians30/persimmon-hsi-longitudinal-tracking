@@ -22,6 +22,9 @@ NOTEBOOKS = [
     "08_within_fruit_delta.ipynb",
     "09_baseline_specificity.ipynb",
     "10_final_ml_benchmark.ipynb",
+    "11_permutation_null.ipynb",
+    "12_learning_curve.ipynb",
+    "13_wavelength_importance.ipynb",
 ]
 
 

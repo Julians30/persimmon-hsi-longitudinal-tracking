@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.2.0 (2026-12-04)
+
+- Added three robustness-reanalysis notebooks that build on the frozen fruit-disjoint design:
+  - `notebooks/11_permutation_null.ipynb`: within-fruit permutation null (N = 1000). Observed FB-MAE 0.72 days
+    versus a null of 1.87 ± 0.02 days, permutation p < 0.001.
+  - `notebooks/12_learning_curve.ipynb`: learning curve over 8–32 training fruits (25 replicates, 8-fruit
+    hold-out), showing the estimate near its small-sample plateau.
+  - `notebooks/13_wavelength_importance.ipynb`: fold-averaged Ridge coefficients, PLS-VIP and grouped (20-nm)
+    permutation importance, identifying a candidate band near 456 nm.
+- Committed the corresponding outputs under `results/11_permutation_null/`, `results/12_learning_curve/`,
+  `results/13_wavelength_importance/` and the matching `figures/` subfolders.
+- Updated `scripts/verify_repository.py` and `scripts/run_notebooks.py` to include notebooks 11–13, and
+  `docs/NOTEBOOK_MAP.md` accordingly.
+- Changed the target journal in the README and CITATION.cff to the *Journal of Food Measurement and
+  Characterization* (Springer), Topical Collection "Intelligent Analysis of Food Quality and Safety".
+- Updated manuscript authorship to Coronel-Reyes and Carvajal Romero (Universidad Técnica de Machala), with
+  ORCID identifiers, consistent with the latest manuscript.
+
 ## v1.1.1 (unreleased)
 
 - 2026-11-13: Identified Foods (MDPI) as the journal in the README and manuscript documentation, and added the associated manuscript to CITATION.cff.

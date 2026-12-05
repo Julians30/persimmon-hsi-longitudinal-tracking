@@ -52,3 +52,17 @@ checkpoints_*/
 *.pt
 *.pth
 *.ckpt
+
+# Robustness reanalyses (notebooks 11-13) outputs, kept for reproducibility
+!results/11_permutation_null/
+!results/11_permutation_null/**
+!results/12_learning_curve/
+!results/12_learning_curve/**
+!results/13_wavelength_importance/
+!results/13_wavelength_importance/**
+!figures/11_permutation_null/
+!figures/11_permutation_null/**
+!figures/12_learning_curve/
+!figures/12_learning_curve/**
+!figures/13_wavelength_importance/
+!figures/13_wavelength_importance/**
