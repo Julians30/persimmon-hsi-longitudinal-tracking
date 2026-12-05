@@ -1,0 +1,77 @@
+{
+  "models": "fitted on development fruits of each frozen outer fold; inner-selected configuration",
+  "window_nm": 20,
+  "n_block_permutations": 50,
+  "seed": 20262118,
+  "baseline_fb_mae": {
+    "Ridge": 0.7176790348623847,
+    "PLSR": 0.7718686864745267
+  },
+  "top3_windows": {
+    "perm_ridge_mean": [
+      "589-607",
+      "810-828",
+      "790-808"
+    ],
+    "perm_plsr_mean": [
+      "589-607",
+      "790-808",
+      "869-887"
+    ],
+    "pls_vip_mean": [
+      "408-428",
+      "450-468",
+      "430-448"
+    ],
+    "ridge_abs_coef_mean": [
+      "450-468",
+      "470-488",
+      "490-507"
+    ]
+  },
+  "spearman_across_windows": {
+    "perm_ridge_mean": {
+      "perm_ridge_mean": 1.0,
+      "perm_plsr_mean": 0.8577,
+      "pls_vip_mean": -0.0069,
+      "ridge_abs_coef_mean": 0.3869
+    },
+    "perm_plsr_mean": {
+      "perm_ridge_mean": 0.8577,
+      "perm_plsr_mean": 1.0,
+      "pls_vip_mean": -0.2692,
+      "ridge_abs_coef_mean": 0.2
+    },
+    "pls_vip_mean": {
+      "perm_ridge_mean": -0.0069,
+      "perm_plsr_mean": -0.2692,
+      "pls_vip_mean": 1.0,
+      "ridge_abs_coef_mean": 0.3892
+    },
+    "ridge_abs_coef_mean": {
+      "perm_ridge_mean": 0.3869,
+      "perm_plsr_mean": 0.2,
+      "pls_vip_mean": 0.3892,
+      "ridge_abs_coef_mean": 1.0
+    }
+  },
+  "top10_vip_bands_nm": [
+    451.8,
+    449.8,
+    441.8,
+    408.0,
+    410.0,
+    412.0,
+    416.0,
+    431.9,
+    422.0,
+    423.9
+  ],
+  "top_ridge_permutation_window": {
+    "window_nm": "589-607",
+    "delta_fb_mae_mean": 8.795745558272207,
+    "p2.5": 7.841473219047015,
+    "p97.5": 10.159518094209686
+  },
+  "status": "exploratory; agreement between methods is reported, not assumed"
+}

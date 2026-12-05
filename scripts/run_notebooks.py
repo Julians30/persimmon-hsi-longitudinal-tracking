@@ -25,6 +25,7 @@ NOTEBOOKS = [
     "11_permutation_null.ipynb",
     "12_learning_curve.ipynb",
     "13_wavelength_importance.ipynb",
+    "14_fb_aligned_null.ipynb",
 ]
 
 

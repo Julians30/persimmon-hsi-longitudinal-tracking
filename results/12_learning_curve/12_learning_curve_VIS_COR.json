@@ -1,0 +1,17 @@
+{
+  "n_replicates": 100,
+  "sizes": [
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32
+  ],
+  "seed": 20262018,
+  "n_boot": 5000,
+  "evaluation": "frozen outer 5-fold split (40 fruits, 199 fruit-days), identical in all replicates",
+  "training": "nested subsets balanced over the frozen inner folds; inner selection as notebook 10",
+  "interval_note": "replicate percentiles = dispersion over training draws; boot CI = fruit-level bootstrap of the replicate-averaged per-fruit MAE"
+}

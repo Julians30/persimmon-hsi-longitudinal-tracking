@@ -1,11 +1,15 @@
 {
-  "camera": "VIS_COR",
-  "model": "RidgeCV",
-  "n_perm": 1000,
-  "observed_fb_mae": 0.7203202526061971,
-  "observed_r2": 0.8241166713676014,
-  "null_mean": 1.8652122132534996,
-  "null_std": 0.024003751527214942,
-  "p_permutation": 0.000999000999000999,
-  "seed": 20261204
+  "analysis": "within-fruit permutation null, full nested procedure of notebook 10",
+  "task": "absolute single-scan Ridge (VIS_COR)",
+  "n_permutations": 1000,
+  "seed": 20261918,
+  "observed_fb_mae": 0.7176790348623847,
+  "observed_r2": 0.842447131348292,
+  "null_fb_mae_mean": 1.8515874344052454,
+  "null_fb_mae_sd": 0.047953457390479945,
+  "null_fb_mae_min": 1.6589334480224103,
+  "null_fb_mae_p2.5": 1.7469015577683376,
+  "null_fb_mae_max": 2.023700994017384,
+  "p_value": 0.000999000999000999,
+  "scope": "association between spectra and the storage-day/session index"
 }

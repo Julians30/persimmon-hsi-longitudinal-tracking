@@ -1,5 +1,28 @@
 # Changelog
 
+## v1.3.0 (2026-12-05)
+
+Corrections to the robustness reanalyses after internal review. The main pipeline (notebooks 00–10), frozen
+splits and reference outputs are unchanged.
+
+- Notebooks 11–13 previously used `RidgeCV` with its default efficient leave-one-out selection (squared error),
+  a different alpha grid and forced SNV. They now share one engine that reproduces the notebook 10 selection
+  exactly (frozen inner 4-fold fruit-disjoint splits, raw/SNV choice, alpha grid 0.01–1000, pooled inner FB-MAE,
+  scaler fitted inside each partition); the engine reproduces the archived notebook 10 Ridge and PLSR
+  predictions to within 1e-10 days.
+- `11_permutation_null.ipynb`: the full nested procedure is repeated for every permuted response. Observed
+  0.718 days versus a null of 1.85 ± 0.05 days; p = 0.001.
+- `12_learning_curve.ipynb`: fixed evaluation fruits (frozen outer folds), nested training subsets balanced over
+  the frozen inner folds, 100 replicates, training fruit IDs saved; replicate spread and fruit-level bootstrap
+  intervals reported separately. The error was still decreasing at 32 fruits; the earlier plateau statement is
+  withdrawn.
+- `13_wavelength_importance.ipynb`: VIP and coefficients from training-fold models only; block permutation
+  importance evaluated on held-out fruits with the fold models held fixed (no refitting). The methods do not
+  converge on one band; the earlier 456 nm candidate-band statement is withdrawn.
+- New `14_fb_aligned_null.ipynb`: fruit-weighted-median constant null under the same target-day exclusion,
+  reported next to the original null.
+- All robustness notebooks use seeds derived from the project seed 20260818.
+
 ## v1.2.0 (2026-12-04)
 
 - Added three robustness-reanalysis notebooks that build on the frozen fruit-disjoint design:

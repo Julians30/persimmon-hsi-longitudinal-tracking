@@ -66,3 +66,5 @@ checkpoints_*/
 !figures/12_learning_curve/**
 !figures/13_wavelength_importance/
 !figures/13_wavelength_importance/**
+!results/14_fb_aligned_null/
+!results/14_fb_aligned_null/**

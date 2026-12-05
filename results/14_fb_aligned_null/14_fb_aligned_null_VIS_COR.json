@@ -1,0 +1,15 @@
+{
+  "null_fb_mae": {
+    "absolute|standard|median": 1.664345238095238,
+    "absolute|standard|fb_weighted_median": 1.7013690476190475,
+    "absolute|session_excluded|mean": 2.224153610704855,
+    "absolute|session_excluded|fb_weighted_median": 2.14875,
+    "delta|standard|median": 1.6056390977443609,
+    "delta|standard|fb_weighted_median": 1.4557644110275687,
+    "delta|session_excluded|mean": 2.1546845710098212,
+    "delta|session_excluded|fb_weighted_median": 2.030701754385965
+  },
+  "n_boot": 5000,
+  "seed": 20262218,
+  "weights": "1/n_f per training fruit-day (fruit-balanced)"
+}
