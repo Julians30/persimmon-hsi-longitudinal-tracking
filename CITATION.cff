@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below and cite the associated article once published."
 title: "Fruit-Disjoint and Matched-Null Validation of Baseline-Referenced Hyperspectral Models for Tracking Persimmon Storage Time: analysis code and reproducibility materials"
 type: software
-version: "1.3.0"
-doi: "10.5281/zenodo.24875818"
-commit: "896665191e14ae9c5f9d15e7e5900168f7b58ceb"
+version: "1.3.1"
+doi: "10.5281/zenodo.24877228"
+commit: "e69e49a942bdbab5c797e299b1e9a3f7b21877e8"
 date-released: "2026-12-05"
 license: MIT
 authors:
