@@ -29,28 +29,32 @@ jobs:
         run: |
           git diff --exit-code f97a5536208115e26de9576339d16e72c130d24f -- \
             notebooks ':(exclude)notebooks/01_longitudinal_eda.ipynb' \
+            ':(exclude)notebooks/11_permutation_null.ipynb' \
+            ':(exclude)notebooks/12_learning_curve.ipynb' \
+            ':(exclude)notebooks/13_wavelength_importance.ipynb' \
             data/splits \
             results/reference \
             tables/reference \
             figures/reference \
             scripts/download_data.py \
-            scripts/run_notebooks.py \
             requirements.txt \
             environment.yml \
             docs/DATASET.md \
-            docs/REPRODUCIBILITY.md \
-            docs/NOTEBOOK_MAP.md
+            docs/REPRODUCIBILITY.md
+          # v1.2 only appended notebooks 11-13 to these two files; no frozen line may change or be removed.
+          if git diff -U0 f97a5536208115e26de9576339d16e72c130d24f -- \
+              scripts/run_notebooks.py docs/NOTEBOOK_MAP.md | grep -E '^-[^-]'; then
+            echo "Frozen lines changed in run_notebooks.py or NOTEBOOK_MAP.md"; exit 1
+          fi
 
       - name: Verify release metadata
         run: |
           test -f LICENSE
           grep -Fq 'MIT License' LICENSE
           test -f CITATION.cff
-          grep -Fq 'version: "1.1.0"' CITATION.cff
-          grep -Fq 'Delgado-Vera' CITATION.cff
+          grep -Fq 'version: "1.2.0"' CITATION.cff
           grep -Fq 'Coronel-Reyes' CITATION.cff
-          grep -Fq 'Vergara-Lozano' CITATION.cff
-          grep -Fq 'Haro-Sarango' CITATION.cff
+          grep -Fq 'Carvajal Romero' CITATION.cff
           test -f manuscript/tables/supplement/Table_S1.csv
           test -f manuscript/tables/supplement/Table_S8.csv
           python -m py_compile manuscript/scripts/colour_index_baseline.py manuscript/scripts/make_figures.py manuscript/scripts/make_supplement_tables.py

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Colour-index baselines: does a simple colorimeter-like feature set match the full VIS_COR spectrum?
 
-Added for the Foods version. Same frozen fruit-disjoint outer/inner splits, same Ridge grid, same inner
+Added for the current manuscript version. Same frozen fruit-disjoint outer/inner splits, same Ridge grid, same inner
 fruit-balanced MAE selection and same session-excluded protocol as notebook 10 (re-implemented here and checked
 against the archived notebook 10 Ridge predictions before the new representations are evaluated).
 

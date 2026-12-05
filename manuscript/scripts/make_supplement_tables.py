@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Supplementary Tables S1-S8 and Figure S1 of the Foods version.
+"""Supplementary Tables S1-S8 and Figure S1 of the Supplementary Materials.
 
 Every value is a summary of outputs that already exist: the frozen out-of-fold predictions in
 results/manuscript_oof/, the reference tables in tables/reference/, and the tables written by
