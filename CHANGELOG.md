@@ -61,7 +61,7 @@ splits and reference outputs are unchanged.
 
 ## v1.0.0 (2026-10-24)
 
-Release accompanying the submitted article.
+Release accompanying the article manuscript.
 
 - Eleven analysis notebooks (00–10), frozen fruit-disjoint splits and reference benchmark outputs, unchanged
   since the benchmark run.
