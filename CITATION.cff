@@ -1,8 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below and cite the associated article once published."
-title: "Fruit-Disjoint and Matched-Null Validation of Baseline-Referenced Hyperspectral Models for Tracking Persimmon Storage Time: code and reproducibility materials"
+title: "Fruit-Disjoint and Matched-Null Validation of Baseline-Referenced Hyperspectral Models for Tracking Persimmon Storage Time: analysis code and reproducibility materials"
 type: software
 version: "1.3.0"
+doi: "10.5281/zenodo.24875818"
+commit: "896665191e14ae9c5f9d15e7e5900168f7b58ceb"
 date-released: "2026-12-05"
 license: MIT
 authors:
@@ -27,22 +29,3 @@ keywords:
   - calibration transfer
   - persimmon
   - postharvest storage
-
-preferred-citation:
-  type: article
-  title: "Fruit-Disjoint and Matched-Null Validation of Baseline-Referenced Hyperspectral Models for Tracking Persimmon Storage Time"
-  journal: "Journal of Food Measurement and Characterization"
-  publisher:
-    name: "Springer"
-  authors:
-    - family-names: "Coronel-Reyes"
-      given-names: "Julián"
-      email: "jcoronel1@utmachala.edu.ec"
-      orcid: "https://orcid.org/0000-0002-7883-5388"
-      affiliation: "Universidad Técnica de Machala"
-    - family-names: "Carvajal Romero"
-      given-names: "Héctor Ramiro"
-      email: "hcarvajal@utmachala.edu.ec"
-      orcid: "https://orcid.org/0000-0001-6303-6295"
-      affiliation: "Universidad Técnica de Machala"
-  notes: "Targeted at the Journal of Food Measurement and Characterization (Springer), Topical Collection 'Intelligent Analysis of Food Quality and Safety'. Volume, pages and DOI will be added after publication."
