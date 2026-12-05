@@ -53,7 +53,7 @@ jobs:
           test -f LICENSE
           grep -Fq 'MIT License' LICENSE
           test -f CITATION.cff
-          grep -Fq 'version: "1.3.1"' CITATION.cff
+          grep -Fq 'version: "1.3.2"' CITATION.cff
           grep -Fq 'Coronel-Reyes' CITATION.cff
           grep -Fq 'Carvajal Romero' CITATION.cff
           test -f manuscript/tables/supplement/Table_S1.csv

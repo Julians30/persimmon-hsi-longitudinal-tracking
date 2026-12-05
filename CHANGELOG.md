@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.3.2 (2026-12-05)
+
+- Corrected the LICENSE copyright holders to Julián Coronel-Reyes and Héctor Ramiro Carvajal Romero, consistent with the manuscript. The MIT permission and warranty terms are unchanged.
+- Updated archival citation metadata (DOI 10.5281/zenodo.24877550). Analysis code, notebooks, splits, predictions, tables and figures are unchanged.
+
 ## v1.3.1 (2026-12-05)
 
 - Documentation release archived in Zenodo (DOI 10.5281/zenodo.24877228). Analysis code, notebooks, splits,
