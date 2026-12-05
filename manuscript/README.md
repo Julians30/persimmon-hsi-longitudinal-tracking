@@ -1,8 +1,8 @@
 # Manuscript materials
 
 **Article:** Fruit-Disjoint and Matched-Null Validation of Baseline-Referenced Hyperspectral Models for Tracking Persimmon Storage Time.  
-**Journal:** [Foods (MDPI)](https://www.mdpi.com/journal/foods).  
-**Status:** Manuscript under review.
+**Journal:** [Journal of Food Measurement and Characterization](https://link.springer.com/journal/11694) (Springer).  
+**Status:** Manuscript in preparation for submission.
 
 Scripts that turn the notebook outputs into the statistics and figures reported in the article.
 Run them from this folder (`cd manuscript/scripts`). By default they read the frozen predictions in
