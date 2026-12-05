@@ -100,19 +100,20 @@ ax.text(W / 2, fy + fh - 0.055, "5. Robustness and control analyses (applied to 
         ha="center", va="top", fontsize=TS, fontweight="bold", color=K)
 g4 = 0.07
 pad = 0.07
-w4 = (IW - 2 * pad - 5 * g4) / 6
+w4 = (IW - 2 * pad - 6 * g4) / 7
 r4h = 0.70
 r4y = fy + 0.08
 items = [
-    ("Session exclusion", ["Target day removed", "from development;", "matched null model"]),
-    ("Negative controls", ["Background pixels;", "day-0 spectrum to", "predict terminal day"]),
-    ("Baseline controls", ["Mean and mismatched", "day-0 baselines;", "scalar RMS, L2, angle"]),
+    ("Session exclusion", ["Target day removed", "from development;", "matched nulls"]),
+    ("Negative controls", ["Background pixels;", "day-0 spectrum", "→ terminal day"]),
+    ("Baseline controls", ["Mean, mismatched", "day-0 baselines;", "RMS, L2, angle"]),
     ("Simplification", ["Native bands, k ≤ 20;", "Gaussian virtual", "filters, k ≤ 10"]),
-    ("Sensor transfer", ["Common 410–900 nm", "grid; development-", "only affine mapping"]),
-    ("Model benchmark", ["Ridge, PLSR,", "SVR-RBF, Random", "Forest, Extra Trees"]),
+    ("Sensor transfer", ["Common 410–900", "nm grid; affine", "mapping (dev. only)"]),
+    ("Model benchmark", ["Ridge, PLSR,", "SVR-RBF, RF,", "Extra Trees"]),
+    ("Reanalyses", ["Permutation null;", "learning curve;", "spectral", "importance"]),
 ]
 for i, (t, ls) in enumerate(items):
-    box(M + pad + i * (w4 + g4), r4y, w4, r4h, t, ls, ts=7.2, fs=6.8, center=True)
+    box(M + pad + i * (w4 + g4), r4y, w4, r4h, t, ls, ts=6.6, fs=6.0, center=True)
 for xc in (x3[0] + w3 / 2, x3[1] + w3 / 2):
     arrow(xc, r3y, xc, fy + fh)
 
@@ -126,7 +127,7 @@ box(M, r5y, w5a, r5h, "Statistical inference", [
     "Remaining contrasts reported as exploratory"], num=6)
 box(M + w5a + GAP, r5y, IW - w5a - GAP, r5h, "Reproducibility", [
     "Frozen split files with SHA-256 checks",
-    "Notebooks 00–10 at a fixed commit",
+    "Notebooks 00–14, release v1.3.0",
     "Raw HSI from the official source"], num=7)
 arrow(M + w5a / 2, fy, M + w5a / 2, r5y + r5h)
 arrow(M + w5a, r5y + r5h / 2, M + w5a + GAP, r5y + r5h / 2)
