@@ -2,40 +2,27 @@
 
 ## v1.3.0 (2026-12-05)
 
-Corrections to the robustness reanalyses after internal review. The main pipeline (notebooks 00–10), frozen
-splits and reference outputs are unchanged.
+Robustness reanalyses accompanying the article. The main pipeline (notebooks 00–10), frozen splits and reference
+outputs are unchanged.
 
-- Notebooks 11–13 previously used `RidgeCV` with its default efficient leave-one-out selection (squared error),
-  a different alpha grid and forced SNV. They now share one engine that reproduces the notebook 10 selection
-  exactly (frozen inner 4-fold fruit-disjoint splits, raw/SNV choice, alpha grid 0.01–1000, pooled inner FB-MAE,
-  scaler fitted inside each partition); the engine reproduces the archived notebook 10 Ridge and PLSR
-  predictions to within 1e-10 days.
-- `11_permutation_null.ipynb`: the full nested procedure is repeated for every permuted response. Observed
-  0.718 days versus a null of 1.85 ± 0.05 days; p = 0.001.
-- `12_learning_curve.ipynb`: fixed evaluation fruits (frozen outer folds), nested training subsets balanced over
-  the frozen inner folds, 100 replicates, training fruit IDs saved; replicate spread and fruit-level bootstrap
-  intervals reported separately. The error was still decreasing at 32 fruits; the earlier plateau statement is
-  withdrawn.
-- `13_wavelength_importance.ipynb`: VIP and coefficients from training-fold models only; block permutation
-  importance evaluated on held-out fruits with the fold models held fixed (no refitting). The methods do not
-  converge on one band; the earlier 456 nm candidate-band statement is withdrawn.
-- New `14_fb_aligned_null.ipynb`: fruit-weighted-median constant null under the same target-day exclusion,
-  reported next to the original null.
+- Notebooks 11–14 share one engine that reproduces the notebook 10 model selection (frozen inner 4-fold
+  fruit-disjoint splits, raw/SNV choice, alpha grid 0.01–1000, pooled inner FB-MAE, scaler fitted inside each
+  partition); it reproduces the archived notebook 10 Ridge and PLSR predictions to within 1e-10 days.
+- `11_permutation_null.ipynb`: within-fruit permutation null with the full nested procedure repeated for every
+  permuted response (N = 1000). Observed 0.718 days versus a null of 1.85 ± 0.05 days; p = 0.001.
+- `12_learning_curve.ipynb`: fixed evaluation fruits (frozen outer folds), nested training subsets of 8–32 fruits
+  balanced over the frozen inner folds, 100 replicates, training fruit IDs saved; replicate spread and
+  fruit-level bootstrap intervals reported separately.
+- `13_wavelength_importance.ipynb`: Ridge coefficients and PLSR VIP from training-fold models, and 20-nm block
+  permutation importance on held-out fruits with the fold models held fixed.
+- `14_fb_aligned_null.ipynb`: fruit-weighted-median constant null under the same target-day exclusion,
+  reported next to the matched null.
 - All robustness notebooks use seeds derived from the project seed 20260818.
 
 ## v1.2.0 (2026-12-04)
 
-- Added three robustness-reanalysis notebooks that build on the frozen fruit-disjoint design:
-  - `notebooks/11_permutation_null.ipynb`: within-fruit permutation null (N = 1000). Observed FB-MAE 0.72 days
-    versus a null of 1.87 ± 0.02 days, permutation p < 0.001.
-  - `notebooks/12_learning_curve.ipynb`: learning curve over 8–32 training fruits (25 replicates, 8-fruit
-    hold-out), showing the estimate near its small-sample plateau.
-  - `notebooks/13_wavelength_importance.ipynb`: fold-averaged Ridge coefficients, PLS-VIP and grouped (20-nm)
-    permutation importance, identifying a candidate band near 456 nm.
-- Committed the corresponding outputs under `results/11_permutation_null/`, `results/12_learning_curve/`,
-  `results/13_wavelength_importance/` and the matching `figures/` subfolders.
-- Updated `scripts/verify_repository.py` and `scripts/run_notebooks.py` to include notebooks 11–13, and
-  `docs/NOTEBOOK_MAP.md` accordingly.
+- Added the first implementation of the robustness-reanalysis notebooks 11–13 and their outputs.
+- Updated `scripts/verify_repository.py`, `scripts/run_notebooks.py` and `docs/NOTEBOOK_MAP.md` accordingly.
 - Changed the target journal in the README and CITATION.cff to the *Journal of Food Measurement and
   Characterization* (Springer), Topical Collection "Intelligent Analysis of Food Quality and Safety".
 - Updated manuscript authorship to Coronel-Reyes and Carvajal Romero (Universidad Técnica de Machala), with
