@@ -1,0 +1,11 @@
+{
+  "camera": "VIS_COR",
+  "model": "RidgeCV",
+  "n_perm": 1000,
+  "observed_fb_mae": 0.7203202526061971,
+  "observed_r2": 0.8241166713676014,
+  "null_mean": 1.8652122132534996,
+  "null_std": 0.024003751527214942,
+  "p_permutation": 0.000999000999000999,
+  "seed": 20261204
+}

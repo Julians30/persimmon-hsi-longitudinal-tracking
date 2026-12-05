@@ -2,21 +2,21 @@
 
 [![Repository audit](https://github.com/Julians30/persimmon-hsi-longitudinal-tracking/actions/workflows/repository-audit.yml/badge.svg)](https://github.com/Julians30/persimmon-hsi-longitudinal-tracking/actions/workflows/repository-audit.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/release-v1.1.0-black.svg)](https://github.com/Julians30/persimmon-hsi-longitudinal-tracking/releases/tag/v1.1)
+[![Release](https://img.shields.io/badge/release-v1.2.0-black.svg)](https://github.com/Julians30/persimmon-hsi-longitudinal-tracking/releases/tag/v1.2)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-black.svg)
 
-**Journal:** [Foods (MDPI)](https://www.mdpi.com/journal/foods)  
-**Manuscript status (14 November 2026):** Submitted to *Foods* (MDPI), as clarified by the author; editorial decision pending.
+**Journal:** [Journal of Food Measurement and Characterization (Springer)](https://link.springer.com/journal/11694)  
+**Manuscript status (4 December 2026):** Prepared for submission to the *Journal of Food Measurement and Characterization* (Springer), Topical Collection "Intelligent Analysis of Food Quality and Safety".
 
-Code and reproducibility materials for the submitted article:
+Code and reproducibility materials for the article:
 
-> Delgado-Vera, C.; Coronel-Reyes, J.; Vergara-Lozano, V.; Haro-Sarango, A. Fruit-Disjoint and Matched-Null Validation of
-> Baseline-Referenced Hyperspectral Models for Tracking Persimmon Storage Time. *Foods* (MDPI), manuscript submitted (not yet accepted).
+> Coronel-Reyes, J.; Carvajal Romero, H.R. Fruit-Disjoint and Matched-Null Validation of
+> Baseline-Referenced Hyperspectral Models for Tracking Persimmon Storage Time. *Journal of Food Measurement and Characterization* (Springer), manuscript in preparation.
 
 The study reanalyses the public **DeepHS Fruit v2** persimmon (kaki) series with a validation framework for
 longitudinal spectral regression: fruit-disjoint nested cross-validation, target-day/session-exclusion stress tests
 against matched null models, negative and baseline-mismatch controls, and multiplicity-adjusted paired
-fruit-bootstrap inference. The code corresponding to the article is tagged as release **v1.1**.
+fruit-bootstrap inference. Release **v1.2** adds three robustness reanalyses (within-fruit permutation null, learning curve, and spectral-importance / candidate-band analysis; notebooks 11–13). The code corresponding to the article is tagged as release **v1.2**.
 
 ## Data
 
@@ -36,7 +36,7 @@ The raw data are not redistributed here; they are downloaded from the official s
 
 ```text
 persimmon-hsi-longitudinal-tracking/
-├── notebooks/              # 00–10 analysis notebooks (run in order)
+├── notebooks/              # 00–13 notebooks (00–10 main pipeline; 11–13 robustness reanalyses)
 ├── data/
 │   ├── raw/                # public raw archives (downloaded, not tracked)
 │   ├── interim/            # fruit-day spectra written by notebook 01 (not tracked)
@@ -85,14 +85,14 @@ Additional scripts for simulated colour-index baselines and Supplementary Tables
 
 ```bash
 python scripts/download_data.py      # Kaki.zip and annotations, verified by SHA-256
-python scripts/run_notebooks.py      # executes notebooks 00–10 in order into exports/executed_notebooks/
+python scripts/run_notebooks.py      # executes notebooks 00–13 in order into exports/executed_notebooks/
 cd manuscript/scripts
 python make_figures.py --results-root ../../results
 python check_ridge_reproduction.py   # independent re-fit of the notebook 10 Ridge model
 ```
 
 The notebooks can also be run interactively with `jupyter lab`, from `00_data_audit.ipynb` to
-`10_final_ml_benchmark.ipynb`. All analyses use the random seed 20260818. The final benchmark run recorded
+`13_wavelength_importance.ipynb`. All analyses use the random seed 20260818. The final benchmark run recorded
 Python 3.12.13, NumPy 2.0.2 and pandas 2.2.3; see `docs/REPRODUCIBILITY.md` and `docs/NOTEBOOK_MAP.md`.
 
 ## Verification status
@@ -114,6 +114,25 @@ Ridge regression, partial least squares regression (PLSR), RBF support vector re
 Trees, applied to absolute spectra (single-scan screening) and to SNV spectra referenced to the same fruit at day 0
 (Δ-SNV, longitudinal tracking). The primary metric is the fruit-balanced mean absolute error (FB-MAE); MAE, RMSE, R²,
 Spearman ρ, ±1-day accuracy, day-balanced MAE and bias are also reported.
+
+## Robustness reanalyses (notebooks 11–13)
+
+Three additional analyses, all built on the frozen fruit-disjoint design, assess the robustness and
+interpretability of the storage-day signal. Outputs are written under `results/` and `figures/` in the
+matching `11_…`, `12_…` and `13_…` subfolders.
+
+- **11 · Within-fruit permutation null** — shuffling the storage-day labels within each fruit (N = 1000)
+  collapses the fruit-disjoint error to 1.87 ± 0.02 days, far above the observed 0.72 days (R² = 0.82),
+  giving a permutation *p* < 0.001. The signal is not an artefact of fruit identity or the marginal day
+  distribution.
+- **12 · Learning curve** — FB-MAE falls from 1.70 days with 8 training fruits to 0.81 with 32, approaching
+  the full-sample value with diminishing gains beyond ~24 fruits: the estimate is near its small-sample
+  plateau rather than driven by a few fruits.
+- **13 · Wavelength importance / candidate band** — standardized Ridge coefficients, PLS-VIP and grouped
+  permutation importance converge on the blue region, identifying a prospectively testable candidate band
+  near 456 nm (secondary red-edge contribution near 738 nm).
+
+These notebooks consume the fruit-day spectra written by notebook 01 and the frozen splits in `data/splits/`.
 
 ## Automated checks
 
