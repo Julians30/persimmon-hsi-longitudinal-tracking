@@ -1,5 +1,11 @@
 # Changelog
 
+## Editorial submission (2026-12-05)
+
+- Editorial Manager confirms submission of *Fruit-Disjoint and Matched-Null Validation of Baseline-Referenced Hyperspectral Models for Tracking Persimmon Storage Time* to **Journal of Food Measurement and Characterization** (Springer Nature), manuscript **SEIN-D-26-05814**.
+- **Initial Date Submitted:** 5 December 2026. **Status Date:** 5 December 2026. **Current Status:** Submitted. No acceptance, review completion, or collection assignment is implied.
+- Editorial-status documentation only; scientific datasets, code, notebooks, frozen results, tables, and figures remain unchanged.
+
 ## v1.3.2 (2026-12-05)
 
 - Corrected the LICENSE copyright holders to Julián Coronel-Reyes and Héctor Ramiro Carvajal Romero, consistent with the manuscript. The MIT permission and warranty terms are unchanged.
