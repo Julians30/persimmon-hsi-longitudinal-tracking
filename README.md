@@ -7,12 +7,12 @@
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-black.svg)
 
 **Journal:** [Journal of Food Measurement and Characterization (Springer)](https://link.springer.com/journal/11694)  
-**Manuscript status (4 December 2026):** Prepared for submission to the *Journal of Food Measurement and Characterization* (Springer), Topical Collection "Intelligent Analysis of Food Quality and Safety".
+**Manuscript status (Editorial Manager author dashboard, 5 December 2026):** **Submitted** to the *Journal of Food Measurement and Characterization* (Springer Nature), manuscript ID **SEIN-D-26-05814**. **Initial Date Submitted: 5 December 2026; Status Date: 5 December 2026; Current Status: Submitted.** The previously proposed Topical Collection "Intelligent Analysis of Food Quality and Safety" is not confirmed by the status screenshot. This status does **not** indicate reviewer assignment, acceptance or publication.
 
 Code and reproducibility materials for the article:
 
 > Coronel-Reyes, J.; Carvajal Romero, H.R. Fruit-Disjoint and Matched-Null Validation of
-> Baseline-Referenced Hyperspectral Models for Tracking Persimmon Storage Time. *Journal of Food Measurement and Characterization* (Springer), manuscript in preparation.
+> Baseline-Referenced Hyperspectral Models for Tracking Persimmon Storage Time. *Journal of Food Measurement and Characterization* (Springer Nature), manuscript submitted 5 December 2026 (SEIN-D-26-05814); editorial decision pending.
 
 The study reanalyses the public **DeepHS Fruit v2** persimmon (kaki) series with a validation framework for
 longitudinal spectral regression: fruit-disjoint nested cross-validation, target-day/session-exclusion stress tests
